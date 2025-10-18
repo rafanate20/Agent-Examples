@@ -132,6 +132,27 @@ ollama list
 
 ---
 
+## 🌐 Ejemplos de API Server
+
+### API con FastAPI (`server/`)
+
+Ejemplos de integración de fast-agent con **FastAPI** para crear APIs REST.
+
+```bash
+cd examples/server
+uv pip install -r requirements.txt
+fastapi dev 01_simple_api.py
+```
+
+**Ejemplos incluidos**:
+- **01_simple_api.py** - API básica con un agente
+- **02_multiple_agents_api.py** - API con múltiples agentes y router
+- **03_streaming_api.py** - API con streaming (Server-Sent Events)
+
+📖 Ver [server/README.md](server/README.md) para documentación completa.
+
+---
+
 ## 🎯 Próximos Pasos
 
 Después de probar estos ejemplos:
