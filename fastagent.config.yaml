@@ -1,0 +1,25 @@
+# FastAgent Configuration File
+
+# Configuración por defecto usando Ollama con modelo qwen3
+# Formato: generic.nombre_modelo para Ollama
+default_model: "generic.qwen3:4b"
+
+# Configuración del proveedor Generic/Ollama
+generic:
+  api_key: "ollama"  # Valor por defecto para Ollama
+  base_url: "http://172.16.100.104:11434/v1"  # URL de Ollama con endpoint compatible OpenAI
+
+# MCP Servers (opcional - puedes agregar servidores MCP aquí)
+mcp:
+  servers:
+    # Ejemplo: Puedes agregar servidores MCP aquí si los necesitas
+    # filesystem:
+    #   command: "npx"
+    #   args: ["-y", "@modelcontextprotocol/server-filesystem", "/path/to/directory"]
+
+# Logging and Console Configuration
+logger:
+  progress_display: true
+  show_chat: true
+  show_tools: true
+  truncate_tools: true
