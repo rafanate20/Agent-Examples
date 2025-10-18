@@ -1,128 +1,177 @@
 # Fast Agent Demo con Ollama
 
-Este proyecto contiene un ejemplo funcional de fast-agent usando Ollama como proveedor de LLM.
+Proyecto completo de **fast-agent** con Ollama, incluyendo 6 ejemplos progresivos que demuestran diferentes patrones de agentes y workflows.
 
-## ⚠️ Importante: Instalación Correcta
+---
 
-El import correcto para fast-agent es:
-```python
-from mcp_agent import FastAgent
+## 🚀 Inicio Rápido
+
+### Requisitos Previos
+
+- **uv instalado**: `curl -LsSf https://astral.sh/uv/install.sh | sh`
+- **Ollama instalado y corriendo**
+- **Modelo descargado**: `ollama pull qwen3:4b`
+
+### Instalación
+
+```bash
+cd fast-agent-demo
+uv venv
+uv pip install fast-agent-mcp
 ```
 
-NO uses `from fast_agent import FastAgent` ni `from fast_agent_mcp import FastAgent`
+### Ejecutar
 
-## Requisitos Previos
+```bash
+# Agente principal
+.venv/bin/python agent.py
 
-1. **Ollama instalado y corriendo**: Asegúrate de que Ollama esté ejecutándose en tu servidor
-2. **Modelo descargado**: El ejemplo usa `qwen3:4b`. Descárgalo con:
-   ```bash
-   ollama pull qwen3:4b
-   ```
+# Ejecutar ejemplos
+./examples/EJECUTAR_EJEMPLOS.sh 2  # Ejemplo de encadenamiento
+```
 
-## Instalación
+---
 
-1. **Crear entorno virtual**:
-   ```bash
-   cd fast-agent-demo
-   uv venv
-   ```
-
-2. **Instalar fast-agent-mcp**:
-   ```bash
-   uv pip install fast-agent-mcp
-   ```
-
-Eso es todo. El proyecto ya está listo para usarse.
-
-## Estructura del Proyecto
-
-La estructura generada por `fast-agent setup`:
+## 📁 Estructura del Proyecto
 
 ```
 fast-agent-demo/
-├── pyproject.toml          # Configuración del proyecto y dependencias
-├── fastagent.config.yaml   # Configuración de Fast Agent
-├── agent.py               # Agente principal
-└── fastagent.secrets.yaml # (opcional) Configuración de secretos
+├── examples/                   # 6 ejemplos progresivos
+│   ├── 01_simple_chat.py      # Chat básico interactivo
+│   ├── 02_chaining.py         # Chain workflow (A → B)
+│   ├── 03_parallel.py         # Parallel workflow (fan-out/fan-in)
+│   ├── 04_router.py           # Router inteligente
+│   ├── 05_human_input.py      # Human-in-the-loop
+│   ├── 06_multiple_models.py  # Comparación de modelos
+│   └── README.md              # Documentación detallada
+├── agent.py                   # Agente principal
+├── fastagent.config.yaml      # Configuración
+└── GUIA_RAPIDA.md            # Guía completa de uso
 ```
 
-## Configuración
+---
 
-El archivo `fastagent.config.yaml` está configurado para usar Ollama:
+## 📚 Ejemplos Incluidos
+
+| # | Ejemplo | Workflow | Complejidad | Aprender |
+|---|---------|----------|-------------|----------|
+| 1 | Chat Simple | Simple | ⭐ | Agentes básicos, modo interactivo |
+| 2 | Encadenamiento | Chain | ⭐⭐ | Conectar agentes en secuencia |
+| 3 | Procesamiento Paralelo | Parallel | ⭐⭐⭐ | Fan-out/fan-in, compilación |
+| 4 | Router Inteligente | Router | ⭐⭐⭐ | Routing inteligente, especialización |
+| 5 | Input Humano | Human-Loop | ⭐⭐ | Interacción con usuarios |
+| 6 | Múltiples Modelos | Multi-Model | ⭐⭐ | Comparar modelos |
+
+### Ejecutar Ejemplos
+
+```bash
+# Ver lista de ejemplos
+./examples/EJECUTAR_EJEMPLOS.sh
+
+# Ejecutar un ejemplo específico
+./examples/EJECUTAR_EJEMPLOS.sh 2  # Encadenamiento
+
+# O ejecutar directamente
+.venv/bin/python examples/02_chaining.py
+```
+
+📖 Ver [examples/README.md](examples/README.md) para documentación completa de cada ejemplo.
+
+---
+
+## ⚙️ Configuración
+
+### Import Correcto
+
+```python
+from mcp_agent import FastAgent  # ✅ CORRECTO
+```
+
+❌ **NO uses**: `from fast_agent import FastAgent` ni `from fast_agent_mcp import FastAgent`
+
+### Formato de Modelo
 
 ```yaml
-# Modelo por defecto - IMPORTANTE: usar formato generic.nombre_modelo
-default_model: "generic.qwen3:4b"
+# fastagent.config.yaml
+default_model: "generic.qwen3:4b"  # ✅ Con prefijo generic.
 
-# Configuración del proveedor Generic/Ollama
 generic:
-  api_key: "ollama"  # Valor por defecto para Ollama
-  base_url: "http://172.16.100.104:11434/v1"  # Endpoint compatible OpenAI
+  api_key: "ollama"
+  base_url: "http://172.16.100.104:11434/v1"
 ```
 
-**⚠️ Punto clave**: Los modelos de Ollama deben especificarse con el prefijo `generic.` seguido del nombre del modelo. Ejemplo: `generic.qwen3:4b`, `generic.llama3.2:latest`
+⚠️ **Importante**: Los modelos de Ollama **siempre** deben usar el prefijo `generic.`
 
-## Uso
+---
 
-### Ejecución Básica
+## 💻 Uso del Agente Principal
 
 ```bash
-# Modo interactivo (el agente esperará tus mensajes)
+# Modo interactivo
 .venv/bin/python agent.py
 
-# O usar el wrapper de uv
-uv run agent.py
+# Mensaje directo
+.venv/bin/python agent.py --message "¿Qué es la IA?"
 
-# Enviar un mensaje directo
-.venv/bin/python agent.py --message "¿Cuál es la capital de Francia?"
-
-# Modo silencioso (solo muestra la respuesta final)
+# Modo silencioso (solo respuesta)
 .venv/bin/python agent.py --quiet --message "Hola"
+
+# Con otro modelo
+.venv/bin/python agent.py --model generic.llama3.2:latest
 ```
 
-### Cambiar de Modelo
+### Comandos Interactivos
+
+Cuando estés en modo interactivo:
+
+- `exit` / `stop` - Salir
+- `@agent_name` - Cambiar de agente
+- `/prompts` - Ver prompts MCP
+- `/mcp` - Info de servidores MCP
+- `***SAVE_HISTORY <archivo>` - Guardar conversación
+
+---
+
+## 🔧 Modelos Disponibles
+
+Usa cualquier modelo de Ollama (con prefijo `generic.`):
 
 ```bash
-# Usar otro modelo de Ollama (recuerda el prefijo generic.)
-.venv/bin/python agent.py --model generic.llama3.2:latest
+# Ver modelos instalados
+ollama list
 
-# Usar otro modelo que tengas instalado
-.venv/bin/python agent.py --model generic.mistral:latest
+# Descargar modelos
+ollama pull qwen3:4b
+ollama pull llama3.2:latest
+ollama pull mistral:latest
 ```
 
-## Modelos Disponibles
-
-Puedes usar cualquier modelo que tengas descargado en Ollama. Ejemplos:
-
-- `generic.qwen3:4b` (configurado por defecto)
+Ejemplos de uso:
+- `generic.qwen3:4b` (por defecto)
 - `generic.llama3.2:latest`
 - `generic.mistral:latest`
 - `generic.codellama:latest`
 
-Para ver los modelos disponibles:
-```bash
-ollama list
-```
+---
 
-## Solución de Problemas
+## 🐛 Solución de Problemas
 
 ### Error: "Connection refused"
 
-Verifica que Ollama esté corriendo:
 ```bash
 curl http://172.16.100.104:11434/api/version
 ```
 
 ### Error: "Model not found"
 
-Descarga el modelo:
 ```bash
 ollama pull qwen3:4b
 ```
 
 ### Error: "Unknown model or provider"
 
-Asegúrate de usar el prefijo `generic.` para modelos de Ollama:
+Asegúrate de usar el prefijo `generic.`:
+
 ```bash
 # ✅ Correcto
 .venv/bin/python agent.py --model generic.qwen3:4b
@@ -131,34 +180,72 @@ Asegúrate de usar el prefijo `generic.` para modelos de Ollama:
 .venv/bin/python agent.py --model qwen3:4b
 ```
 
-### Cambiar la URL de Ollama
+### Error: "ModuleNotFoundError: No module named 'mcp_agent'"
 
-Si Ollama está en otra dirección, edita `fastagent.config.yaml`:
-```yaml
-generic:
-  base_url: "http://localhost:11434/v1"  # Cambia esta línea
+```bash
+.venv/bin/python -m pip install fast-agent-mcp
 ```
 
-## Comandos Interactivos
+📖 Ver [SOLUCION.md](SOLUCION.md) para más detalles sobre problemas comunes.
 
-Cuando el agente está en modo interactivo, puedes usar:
+---
 
-- `stop` o `exit` - Salir del agente
-- `@agent_name` - Cambiar de agente (si tienes múltiples)
-- `/prompts` - Ver prompts de MCP disponibles
-- `/mcp` - Ver información de servidores MCP
-- `***SAVE_HISTORY <archivo>` - Guardar el historial de conversación
+## 📖 Documentación
 
-## Próximos Pasos
+- **[GUIA_RAPIDA.md](GUIA_RAPIDA.md)** - Guía de inicio rápido completa
+- **[examples/README.md](examples/README.md)** - Documentación detallada de ejemplos
+- **[SOLUCION.md](SOLUCION.md)** - Problemas resueltos durante el setup
+- **[RESUMEN_PROYECTO.md](RESUMEN_PROYECTO.md)** - Vista general del proyecto
 
-1. **Agregar servidores MCP**: Configura servidores MCP en `fastagent.config.yaml`
-2. **Crear workflows**: Define chains, routers, u orchestrators
-3. **Experimentar con modelos**: Prueba diferentes modelos de Ollama
-4. **Structured outputs**: Usa el método `structured()` para respuestas tipadas
+---
 
-## Referencias
+## 🎯 Próximos Pasos
 
-- [Documentación de fast-agent](https://fast-agent.ai)
-- [Repositorio de fast-agent](https://github.com/evalstate/fast-agent)
-- [Documentación de Ollama](https://github.com/ollama/ollama)
-- [Compatibilidad OpenAI de Ollama](https://github.com/ollama/ollama/blob/main/docs/openai.md)
+1. ✅ Ejecutar todos los ejemplos
+2. 🔧 Modificar instrucciones de agentes
+3. 🔗 Agregar servidores MCP para herramientas
+4. 🎨 Crear tus propios workflows combinando patrones
+5. 🚀 Experimentar con diferentes modelos
+
+---
+
+## 🔗 Referencias
+
+- [Fast-Agent Documentation](https://fast-agent.ai)
+- [Fast-Agent GitHub](https://github.com/evalstate/fast-agent)
+- [Building Effective Agents (Anthropic)](https://www.anthropic.com/research/building-effective-agents)
+- [Ollama Documentation](https://github.com/ollama/ollama)
+- [Ollama OpenAI Compatibility](https://github.com/ollama/ollama/blob/main/docs/openai.md)
+
+---
+
+**¿Preguntas?** Revisa la documentación en los archivos `.md` o consulta [GUIA_RAPIDA.md](GUIA_RAPIDA.md) para más detalles.
+
+---
+
+## 🎛️ Configuración de Parámetros
+
+### Error Común: "maximum token limit (2048)"
+
+Si ves este error, necesitas aumentar `maxTokens` usando `RequestParams`:
+
+```python
+from mcp_agent import FastAgent, RequestParams
+
+@fast.agent(
+    instruction="Genera respuestas detalladas",
+    request_params=RequestParams(
+        maxTokens=8192,      # ✅ Aumentar límite de tokens
+        temperature=0.7      # ✅ Controlar creatividad
+    )
+)
+```
+
+📖 Ver [CONFIGURACION_PARAMETROS.md](CONFIGURACION_PARAMETROS.md) para la guía completa.
+
+**Parámetros principales**:
+- `maxTokens` - Límite de tokens (default: 2048)
+- `temperature` - Creatividad 0.0-2.0 (default: varía)
+- `use_history` - Mantener historial (default: True)
+- `max_iterations` - Máximo de tool calls (default: 20)
+

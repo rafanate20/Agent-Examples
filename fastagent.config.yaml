@@ -9,6 +9,7 @@ generic:
   api_key: "ollama"  # Valor por defecto para Ollama
   base_url: "http://172.16.100.104:11434/v1"  # URL de Ollama con endpoint compatible OpenAI
 
+
 # MCP Servers (opcional - puedes agregar servidores MCP aquí)
 mcp:
   servers:
