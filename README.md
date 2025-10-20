@@ -24,7 +24,7 @@ uv pip install fast-agent-mcp
 
 ```bash
 # Agente principal
-.venv/bin/python agent.py
+.venv/bin/python fast-agent-demo.py
 
 # Ejecutar ejemplos
 ./examples/EJECUTAR_EJEMPLOS.sh 2  # Ejemplo de encadenamiento
@@ -44,7 +44,7 @@ fast-agent-demo/
 │   ├── 05_human_input.py      # Human-in-the-loop
 │   ├── 06_multiple_models.py  # Comparación de modelos
 │   └── README.md              # Documentación detallada
-├── agent.py                   # Agente principal
+├── fast-agent-demo.py                   # Agente principal
 ├── fastagent.config.yaml      # Configuración
 └── GUIA_RAPIDA.md            # Guía completa de uso
 ```
@@ -108,16 +108,16 @@ generic:
 
 ```bash
 # Modo interactivo
-.venv/bin/python agent.py
+.venv/bin/python fast-agent-demo.py
 
 # Mensaje directo
-.venv/bin/python agent.py --message "¿Qué es la IA?"
+.venv/bin/python fast-agent-demo.py --message "¿Qué es la IA?"
 
 # Modo silencioso (solo respuesta)
-.venv/bin/python agent.py --quiet --message "Hola"
+.venv/bin/python fast-agent-demo.py --quiet --message "Hola"
 
 # Con otro modelo
-.venv/bin/python agent.py --model generic.llama3.2:latest
+.venv/bin/python fast-agent-demo.py --model generic.llama3.2:latest
 ```
 
 ### Comandos Interactivos
@@ -174,10 +174,10 @@ Asegúrate de usar el prefijo `generic.`:
 
 ```bash
 # ✅ Correcto
-.venv/bin/python agent.py --model generic.qwen3:4b
+.venv/bin/python fast-agent-demo.py --model generic.qwen3:4b
 
 # ❌ Incorrecto
-.venv/bin/python agent.py --model qwen3:4b
+.venv/bin/python fast-agent-demo.py --model qwen3:4b
 ```
 
 ### Error: "ModuleNotFoundError: No module named 'mcp_agent'"
